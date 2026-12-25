@@ -179,9 +179,9 @@ Za finalni sajt preporuka ostaje ista: novo profesionalno fotografisanje boca na
 ## 11. Vodopad kao pozadina cijelog sajta
 
 - Iza cijele stranice je jedan fiksni sloj sa vodopadom koji stalno teče. Sadržaj i redoslijed sekcija su isti, samo se listaju preko vode.
-- Snimak je iz postojećeg spota (`assets/video/vid5.mp4`, kadar oko 28. sekunde): stabilizovan, usporen i spojen u petlju od 10 s bez vidljivog reza. Stijene i šuma miruju, kreće se samo voda.
-  - `vodopad.mp4` 1920×1080 za računar i tablet, `vodopad-m.mp4` 720×1152 za telefon, `.jpg` su prvi kadrovi
-  - `vodopad-kadrovi.webp` se učitava samo kad telefon ne dozvoli automatsko puštanje videa (npr. iPhone u štednji baterije)
+- Snimak je iz spota za kisjelu vodu (28. sekunda), iz originala u punoj rezoluciji (1920×1080), ne iz smanjene verzije `assets/video/vid5.mp4`: stabilizovan, usporen i spojen u petlju od 5 s bez vidljivog reza. Stijene i šuma miruju, kreće se samo voda.
+  - `vodopad.mp4` 1920×1080 za računar i tablet, `vodopad-m.mp4` 900×1440 za telefon, `.jpg` su prvi kadrovi
+  - `vodopad-kadrovi.webp` se učitava samo kad telefon ne dozvoli automatsko puštanje videa (npr. iPhone u štednji baterije); na prvi dodir stranica prelazi na pravi video
 - Sav sadržaj ide direktno preko vode, nema bijelih podloga (klasa `.on-water`). Koliko je voda prigušena ispod sekcije određuje `data-veil` (0 do 1).
 - Umjesto fotografija na bijeloj i plavoj podlozi koriste se izdvojene boce (`cutouts-web/`): četiri linije proizvoda, asortiman, tabela (`cutouts-web/min/`) i galon. Pri izboru proizvoda nova boca se „napuni“ odozdo.
 - Logotipi partnera su u bijeloj verziji (`partneri/bijeli/`), jer se tamni ne vide preko vode. „Biser Bojane“ je ispisan tekstom.

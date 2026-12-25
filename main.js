@@ -52,7 +52,7 @@ async function initWaterRipples() {
     uTex: { value: tex },
     uRes: { value: new THREE.Vector2(1, 1) },
     uImg: { value: new THREE.Vector2(video.videoWidth, video.videoHeight) },
-    uPos: { value: 0.57 }, // isto kao object-position videa u styles.css
+    uPos: { value: 0.5 },
     uTime: { value: 0 },
     uMouse: { value: new THREE.Vector2(0.5, 0.5) },
     uStrength: { value: 0 },
@@ -80,7 +80,7 @@ async function initWaterRipples() {
   const resize = () => {
     renderer.setSize(box.clientWidth, box.clientHeight, false);
     uniforms.uRes.value.set(box.clientWidth, box.clientHeight);
-    uniforms.uPos.value = video.videoWidth > video.videoHeight ? 0.57 : 0.5;
+    uniforms.uPos.value = parseFloat(getComputedStyle(video).objectPosition) / 100; // isti kadar kao video ispod
     uniforms.uImg.value.set(video.videoWidth, video.videoHeight);
   };
   resize(); addEventListener('resize', resize); video.addEventListener('loadedmetadata', resize);

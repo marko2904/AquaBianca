@@ -25,7 +25,7 @@ const remember = {
 /*  Rezerva: 38 kadrova u jednoj slici, sa blagim pretapanjem           */
 /* ------------------------------------------------------------------ */
 function makeFrames(box) {
-  const COUNT = 38, COLS = 8, W = 400, H = 640, FPS = 15;
+  const COUNT = 38, COLS = 8, W = 480, H = 768, FPS = 15;
   const canvas = document.createElement('canvas');
   canvas.className = 'falls-frames';
   canvas.width = W; canvas.height = H;
@@ -49,6 +49,7 @@ function makeFrames(box) {
     ready,
     play() { ready.then(() => { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(draw); }, () => {}); },
     pause() { cancelAnimationFrame(raf); },
+    remove() { cancelAnimationFrame(raf); canvas.remove(); },
   };
 }
 
@@ -74,6 +75,14 @@ export function initVodopad() {
     if (on) frames.play();
   };
 
+  // na prvi dodir telefon dozvoli i pravi video, pa pređi sa kadrova na punu oštrinu
+  let upgraded = false;
+  const upgrade = () => {
+    if (upgraded) return;
+    upgraded = true; setSource();
+    video.play().then(() => { frames?.remove(); frames = null; box.dataset.mode = 'video'; }, () => {});
+  };
+
   const play = () => {
     if (frames) { frames.play(); return; }
     setSource();
@@ -94,7 +103,7 @@ export function initVodopad() {
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (on) play(); });
   addEventListener('pageshow', (e) => { if (e.persisted && on) play(); });
   ['click', 'keydown'].forEach((type) => addEventListener(type, () => {
-    if (on && !frames && video.paused) play();
+    if (on && frames) upgrade(); else if (on && video.paused) play();
   }, { passive: true }));
 
   /* ---- dugme „Zaustavi vodu“ ---- */

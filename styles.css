@@ -1,4 +1,5 @@
 :root{
+  --falls-x:57%;                    /* koji dio snimka ostaje u kadru na užim ekranima (0% lijevo, 100% desno) */
   --ink:#0A1633;
   --night:#0A1633;                   /* tekst na svijetlim dugmadima, isti i u tamnim sekcijama */
   --navy:#0C2462;
@@ -33,8 +34,8 @@ em{font-style:normal}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
 
 /* ---------- vodopad: stalna pozadina cijelog sajta (vodopad.js) ---------- */
-.falls{position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;background:var(--deep) url(assets/video-web/vodopad.jpg) 57% 50%/cover}
-.falls video,.falls canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 50%}
+.falls{position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;background:var(--deep) url(assets/video-web/vodopad.jpg) var(--falls-x) 50%/cover}
+.falls video,.falls canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--falls-x) 50%}
 .falls video,#vodopadGL{opacity:0}
 .falls[data-mode=video] video,.falls.gl-ready #vodopadGL{opacity:1}
 .falls-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgb(var(--veil)/.8),rgb(var(--veil)) 42%);opacity:0;transition:opacity 1s var(--ease)}
@@ -104,7 +105,7 @@ main,.footer{transition:opacity .3s var(--ease)}
   linear-gradient(180deg,rgb(var(--veil)/.5) 0%,rgb(var(--veil)/.04) 26%,rgb(var(--veil)/.1) 50%,rgb(var(--veil)/.82) 100%)}
 .hero-inner{position:absolute;left:var(--gutter);right:var(--gutter);bottom:calc(150px + var(--sab))}
 /* prati tekst, pa je naslov čitljiv i na niskim ekranima */
-.hero-inner::before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--gutter));right:calc(-1*var(--gutter));top:-110px;bottom:-150px;background:linear-gradient(180deg,rgb(var(--veil)/0),rgb(var(--veil)/.4) 34%,rgb(var(--veil)/.42) 70%,rgb(var(--veil)/0))}
+.hero-inner::before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--gutter));right:calc(-1*var(--gutter));top:-110px;bottom:-150px;background:linear-gradient(180deg,rgb(var(--veil)/0),rgb(var(--veil)/.52) 34%,rgb(var(--veil)/.5) 70%,rgb(var(--veil)/0))}
 .hero-title{font-family:var(--serif);font-weight:300;font-size:clamp(46px,7.6vw,124px);line-height:.98;letter-spacing:-.045em;margin-bottom:38px}
 .hero-title em{color:#DCE8FF}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
@@ -226,7 +227,7 @@ main,.footer{transition:opacity .3s var(--ease)}
 .min:last-child{border-right:0}
 .min .sym{font-family:var(--serif);font-size:18px;font-weight:300;margin-bottom:30px}
 .min .num{font-family:var(--serif);font-weight:200;letter-spacing:-.04em;font-size:clamp(46px,5vw,76px);line-height:1;font-variant-numeric:tabular-nums}
-.min .unit{font-size:12px;letter-spacing:.14em;opacity:.92;margin:8px 0 22px}
+.min .unit{font-size:12px;letter-spacing:.14em;margin:8px 0 22px}
 .min .name{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
 .min p{font-size:14px;opacity:.86;line-height:1.55}
 
@@ -284,9 +285,11 @@ main,.footer{transition:opacity .3s var(--ease)}
 .collabs-head h3{font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.8vw,40px);line-height:1.08;letter-spacing:-.03em;margin:0 0 14px}
 .collabs-head h3 em{color:var(--blue)}
 .collabs-head p{color:var(--muted);font-size:16px;margin:0;max-width:34ch}
-.collab-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.collab-list li{display:flex;flex-direction:column;gap:14px;padding:30px 20px 30px 28px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
-.collab-list li:nth-child(3n+1){padding-left:0;border-left:0}
+/* deset partnera: dva reda po tri, pa dva reda po dva (šira polja za šire logotipe) */
+.collab-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.collab-list li{grid-column:span 2;display:flex;flex-direction:column;gap:14px;padding:30px 20px 30px 28px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+.collab-list li:nth-child(n+7){grid-column:span 3}
+.collab-list li:is(:nth-child(1),:nth-child(4),:nth-child(7),:nth-child(9)){padding-left:0;border-left:0}
 .cl-mark{height:clamp(64px,6vw,88px);display:flex;align-items:center}
 /* logos have different shapes, so each gets its own optical size (--s) */
 .cl-logo{height:calc(72% * var(--s,1));width:auto;max-width:100%;object-fit:contain}
@@ -463,9 +466,9 @@ main,.footer{transition:opacity .3s var(--ease)}
   .ven-head{grid-template-columns:1fr}
   .collabs{grid-template-columns:1fr}
   .collab-list{grid-template-columns:1fr 1fr}
-  .collab-list li,.collab-list li:nth-child(3n+1){padding:26px 12px 26px 24px;border-left:1px solid var(--line)}
+  .collab-list li:nth-child(n){grid-column:auto;padding:26px 12px 26px 24px;border-left:1px solid var(--line)}
   .collab-list li:nth-child(odd){padding-left:0;border-left:0}
-  .collab-list li:last-child{grid-column:1/-1}
+  .collab-list li:nth-child(n+9){grid-column:1/-1;padding-left:0;border-left:0}
   .ven-grid{grid-template-columns:1fr}
   .ven-map{align-items:center;gap:10px}
   .ven-strip{--vh:clamp(340px,95vw,460px);margin-left:calc(-1 * var(--gutter));padding-left:var(--gutter);scroll-padding-left:var(--gutter)}
